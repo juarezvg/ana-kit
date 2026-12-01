@@ -1,0 +1,13 @@
+{
+  "name": "ana-curso",
+  "description": "Marketplace oficial da ANA (A Nova Advocacia) para os alunos do curso Claude Code na Prática.",
+  "owner": { "name": "Juarez Guimarães (A Nova Advocacia)" },
+  "plugins": [
+    {
+      "name": "ana-kit",
+      "source": "./plugins/ana-kit",
+      "description": "Kit do Escritório Modelo ANA: painel do caso e faixa de controle que pergunta antes de gravar, editar ou apagar arquivos.",
+      "version": "0.2.0"
+    }
+  ]
+}

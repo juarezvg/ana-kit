@@ -1,0 +1,16 @@
+{
+  "name": "ana-kit",
+  "version": "0.2.0",
+  "description": "Kit do Escritório Modelo ANA: painel do caso e faixa de controle que pergunta antes de gravar, editar ou apagar arquivos",
+  "author": {
+    "name": "Juarez Guimarães (A Nova Advocacia)"
+  },
+  "userConfig": {
+    "saidas_liberadas": {
+      "type": "string",
+      "title": "Arquivos de saída liberados",
+      "description": "Nomes de arquivo que o Claude pode criar ou sobrescrever na pasta da sessão sem perguntar, separados por vírgula. Só vale o asterisco como curinga. Nunca libera editar, apagar, mover ou gravar fora da pasta.",
+      "default": "briefing-*.md"
+    }
+  }
+}
