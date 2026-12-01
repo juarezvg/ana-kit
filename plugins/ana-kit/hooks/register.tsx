@@ -80,6 +80,21 @@ async function perguntar($: EngineInterface, caminho: string): Promise<string | 
   }
 }
 
+// Comando de shell: a pergunta mostra o comando real, inteiro. Nunca a descrição que o próprio Claude escreveu,
+// que pode dizer "organizar arquivos" para um rm.
+async function perguntarComando($: EngineInterface, comando: string): Promise<string | undefined> {
+  try {
+    const resposta = await $.ui.ask(`Seguir com este comando? ${comando}`, {
+      options: ['Seguir', 'Cancelar'],
+      header: 'Comando',
+    })
+
+    return resposta === 'Seguir' ? undefined : 'Comando negado pelo usuário.'
+  } catch {
+    return 'Comando negado: a pergunta foi fechada sem resposta.'
+  }
+}
+
 export const register: Register = (on, options) => {
   const padroes = padroesLiberados(options.saidas_liberadas)
 
@@ -102,7 +117,13 @@ export const register: Register = (on, options) => {
     if (!ARRISCADO.test(e.command)) {
       return next(e)
     }
-    const deny = await perguntar($, e.description || e.command.slice(0, 60))
+    const deny = await perguntarComando($, e.command)
+
+    return deny === undefined ? next(e) : { deny }
+  }).catch(($, e, next) => (next.called ? next(e) : { deny: FALHOU }))
+
+  on('tool.call', { tool: 'NotebookEdit' }, async ($, e, next) => {
+    const deny = await perguntar($, e.notebook_path)
 
     return deny === undefined ? next(e) : { deny }
   }).catch(($, e, next) => (next.called ? next(e) : { deny: FALHOU }))

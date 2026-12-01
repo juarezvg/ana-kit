@@ -1,6 +1,6 @@
 {
   "name": "ana-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Kit do Escritório Modelo ANA: painel do caso e faixa de controle que pergunta antes de gravar, editar ou apagar arquivos",
   "author": {
     "name": "Juarez Guimarães (A Nova Advocacia)"

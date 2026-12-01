@@ -132,7 +132,7 @@ test('perguntado: Edit em briefing-prazos.md (a lista só vale para Write)', asy
 test('perguntado: Bash rm briefing-prazos.md', async ($, on) => {
   const { perguntas, rodou } = montar(on)
   const r = await $.tool.call({ tool: 'Bash', command: 'rm briefing-prazos.md', description: 'Apagar o briefing' })
-  expect(perguntas).toEqual(['Seguir com a gravação de Apagar o briefing?'])
+  expect(perguntas).toEqual(['Seguir com este comando? rm briefing-prazos.md'])
   expect(r.deny).toBeDefined()
   expect(rodou).toEqual([])
 })

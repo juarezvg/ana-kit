@@ -7,7 +7,7 @@
       "name": "ana-kit",
       "source": "./plugins/ana-kit",
       "description": "Kit do Escritório Modelo ANA: painel do caso e faixa de controle que pergunta antes de gravar, editar ou apagar arquivos.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ]
 }

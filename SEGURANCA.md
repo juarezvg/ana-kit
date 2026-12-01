@@ -1,10 +1,10 @@
 # ana-kit: o que este plugin faz no seu computador
 
-Versão 0.2.0, onda 3 (20/10/2026): arquivos de saída liberados. Este arquivo deve listar exatamente o que `claude plugin validate` mostra. Se aparecer qualquer linha diferente, não instale.
+Versão 0.2.1 (01/12/2026): a pergunta de comando mostra o comando inteiro, e a trava cobre também o NotebookEdit. Este arquivo deve listar exatamente o que `claude plugin validate` mostra. Se aparecer qualquer linha diferente, não instale.
 
 ## O que ele observa (hooks)
-- `tool.call` em **Write** e **Edit**: antes de o Claude gravar ou editar um arquivo, pergunta "Seguir com a gravação de <arquivo>?". A única exceção é a lista de arquivos de saída liberados, explicada abaixo.
-- `tool.call` em **Bash**: só para comandos que gravam, movem ou apagam arquivos (rm, mv, cp, redirecionamento `>`, `sed -i`, `tee`, `find -delete` e afins). Comandos de leitura passam sem pergunta.
+- `tool.call` em **Write**, **Edit** e **NotebookEdit**: antes de o Claude gravar ou editar um arquivo, pergunta "Seguir com a gravação de <arquivo>?". A única exceção é a lista de arquivos de saída liberados, explicada abaixo.
+- `tool.call` em **Bash**: só para comandos que gravam, movem ou apagam arquivos (rm, mv, cp, redirecionamento `>`, `sed -i`, `tee`, `find -delete` e afins). A pergunta mostra o comando real, inteiro ("Seguir com este comando? ..."), e nunca a descrição escrita pelo Claude. Comandos de leitura passam sem pergunta.
 - `session.start`: registra o comando `/painel-escritorio` e abre o painel.
 - `command.run` (`/painel-escritorio`): reabre o painel.
 - `ui.render` (painel): desenha o painel com o título, o caso e o botão Fechar.
