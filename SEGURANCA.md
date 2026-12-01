@@ -36,8 +36,3 @@ A tarefa agendada da aula 23 grava `briefing-prazos.md` todo dia sem ninguém na
 - A lista de comandos arriscados do Bash é um filtro por padrão de texto. Um comando escrito de forma incomum pode escapar dela. A trava é um segundo par de olhos, não substitui o modo Manual nem a sua revisão.
 - A conferência da pasta segue links simbólicos, mas um link físico (hard link) ou uma troca do arquivo entre a conferência e a gravação não são detectáveis por ela. Mantenha a lista curta e só com nomes de saída.
 - Um mod roda com as suas permissões e não tem sandbox. Instale só do marketplace oficial da ANA.
-
-## Pendente antes de distribuir
-- O painel de progresso das tarefas (onda 3).
-- O `marketplace.json` por https, com `archive` e `sha256`.
-- Teste de instalação pelo caminho do aluno, numa máquina limpa (Mac e Windows).
